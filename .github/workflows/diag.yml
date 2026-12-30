@@ -6,12 +6,9 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Probar token nuevo (lectura + escritura sin cambios)
+      - name: Comprobar icono
         run: |
-          sleep 150
+          sleep 90
           URL=https://gothamlibrary-emefreak-new.netlify.app
-          b=$(curl -sS -o b.json -w '%{http_code}' "$URL/api/books"); f=$(curl -sS -o f.json -w '%{http_code}' "$URL/api/funkos"); w=$(curl -sS -o w.json -w '%{http_code}' "$URL/api/wallet")
-          nb=$(python3 -c "import json;print(len(json.load(open('b.json'))))" 2>&1); nf=$(python3 -c "import json;print(len(json.load(open('f.json'))))" 2>&1)
-          p=$(curl -sS -o p.json -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data '{"upserts":[],"deletes":[]}' "$URL/api/funkos")
-          echo "::notice title=Lectura::books $b ($nb) · funkos $f ($nf) · wallet $w"
-          echo "::notice title=Escritura::POST funkos vacío $p · $(head -c 150 p.json | tr -d '\n' | python3 -c 'import sys;d=sys.stdin.read();print(d if d.startswith(\"{\") else d[:20])')"
+          i=$(curl -sS -o i.png -w '%{http_code} %{content_type}' "$URL/apple-touch-icon.png?v=2"); h=$(curl -sS "$URL/" | grep -c apple-touch-icon)
+          echo "::notice title=Icono::$i $(file -b i.png | cut -c1-40) · enlace en index: $h"
